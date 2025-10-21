@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "testSuite": "Payment Processing Tests",
+    "date": "2024-10-20T14:45:30Z",
+    "environment": "Production"
+  },
+  "summary": {
+    "root_group": {
+      "path": "",
+      "groups": [],
+      "checks": [],
+      "name": ""
+    },
+    "options": {},
+    "state": {
+      "testRunDurationMs": 45230.512341
+    },
+    "metrics": {
+      "T3": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "avg": 320.45123456789,
+          "max": 950.234567,
+          "p(99.99)": 945.1234567891,
+          "p(90.00)": 850.1234567891,
+          "p(95.00)": 880.1234567891
+        },
+        "thresholds": {
+          "p(95)<600": {
+            "ok": true
+          }
+        }
+      },
+      "T4": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "avg": 215.67234567,
+          "max": 620.345678,
+          "p(99.99)": 615.123456789,
+          "p(90.00)": 520.123456789,
+          "p(95.00)": 560.123456789
+        },
+        "thresholds": {
+          "p(95)<700": {
+            "ok": true
+          }
+        }
+      },
+      "T5": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "avg": 445.89345678,
+          "max": 1200.567890,
+          "p(99.99)": 1195.234567891,
+          "p(90.00)": 1050.234567891,
+          "p(95.00)": 1100.234567891
+        },
+        "thresholds": {
+          "p(95)<1500": {
+            "ok": true
+          }
+        }
+      }
+    }
+  }
+}

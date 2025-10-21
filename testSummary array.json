@@ -1,0 +1,126 @@
+{
+    "meta": {
+        "testSuite": "User Authentication Tests",
+        "date": "2024-06-15T10:30:00Z",
+        "environment": "Staging"
+    },
+    "summary": {
+        "root_group": {
+            "path": "",
+            "groups": [],
+            "checks": [
+                {
+                    "passes": 10,
+                    "fails": 0,
+                    "name": "check name",
+                    "path": "::check name"
+                }
+            ],
+            "name": ""
+        },
+        "options": {},
+        "state": {
+            "testRunDurationMs": 30898.965069
+        },
+        "metrics": {
+            "http_reqs": {
+                "type": "counter",
+                "contains": "default",
+                "values": {
+                    "count": 40,
+                    "rate": 19.768856959496336
+                }
+            },
+            "vus": {
+                "type": "gauge",
+                "contains": "default",
+                "values": {
+                    "value": 1,
+                    "min": 1,
+                    "max": 5
+                }
+            },
+            "http_req_duration": {
+                "type": "trend",
+                "contains": "time",
+                "values": {
+                    "avg": 268.31137452500013,
+                    "max": 900.5,
+                    "p(99.99)": 900.5,
+                    "p(90.00)": 800.25,
+                    "p(95.00)": 750.75
+                },
+                "thresholds": {
+                    "p(95)<500": {
+                        "ok": false
+                    }
+                }
+            },
+            "T2": {
+                "type": "trend",
+                "contains": "time",
+                "values": {
+                    "avg": 268.31137452500013,
+                    "max": 750.5,
+                    "p(99.99)": 750.5,
+                    "p(90.00)": 650.25,
+                    "p(95.00)": 600.75
+                },
+                "thresholds": {
+                    "p(95)<500": {
+                        "ok": false
+                    }
+                }
+            },
+            "T3": {
+                "type": "trend",
+                "contains": "time",
+                "values": {
+                    "avg": 268.31137452500013,
+                    "max": 600.5,
+                    "p(99.99)": 600.5,
+                    "p(90.00)": 500.25,
+                    "p(95.00)": 550.75
+                },
+                "thresholds": {
+                    "p(95)<500": {
+                        "ok": false
+                    }
+                }
+            }
+            , "T4": {
+                "type": "trend",
+                "contains": "time",
+                "values": {
+                    "avg": 268.31137452500013,
+                    "max": 450.5,
+                    "p(99.99)": 450.5,
+                    "p(90.00)": 350.25,
+                    "p(95.00)": 400.75
+                },
+                "thresholds": {
+                    "p(95)<500": {
+                        "ok": false
+                    }
+                }
+            },
+            "http_req_duration{staticAsset:yes}": {
+                "contains": "time",
+                "values": {
+                    "min": 135.092841,
+                    "avg": 283.67766343333335,
+                    "max": 846.198634,
+                    "p(99.99)": 846.1973802197999,
+                    "p(90.00)": 800.1969478817999,
+                    "p(95.00)": 700.1969478817999
+                },
+                "thresholds": {
+                    "p(99)<250": {
+                        "ok": false
+                    }
+                },
+                "type": "trend"
+            }
+        }
+    }
+}
