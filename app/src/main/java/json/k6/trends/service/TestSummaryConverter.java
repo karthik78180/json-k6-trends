@@ -41,14 +41,14 @@ public class TestSummaryConverter {
 
     /**
      * Reads input JSON and returns array of TrendOutput objects.
-     * Uses direct JSON mapping for both Meta and TrendOutput - scalable for future fields.
+     * Uses direct JSON mapping for Meta record - scalable for future fields.
      */
     public List<TrendOutput> readTestSummary(String filePath) throws Exception {
         Map<String, Object> rawData = mapper.readValue(new File(filePath), new TypeReference<>() {});
 
-        // Direct JSON mapping: Meta → TrendOutput via mapper.convertValue
+        // Direct JSON mapping: deserialize meta object to Meta record
         Meta meta = mapper.convertValue(rawData.get("meta"), Meta.class);
-        TrendOutput output = mapper.convertValue(meta, TrendOutput.class);
+        TrendOutput output = new TrendOutput(meta);
 
         extractTrends(rawData, output);
 

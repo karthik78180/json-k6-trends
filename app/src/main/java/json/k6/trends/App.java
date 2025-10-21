@@ -46,9 +46,26 @@ public class App {
 
     /**
      * Generates output filename in resources/output folder.
+     * Maps input files to specific output files:
+     * - testSummary.json → expectedOutput2.json
+     * - testSummary2.json → expectedOutput.json
+     * - testSummary array.json → expectedOutput array.json
+     * - Other files → expectedOutput[suffix].json
      */
     private static String generateOutputFile(String inputPath) {
         String fileName = new File(inputPath).getName();
+
+        // Special mapping for testSummary.json to expectedOutput2.json
+        if (fileName.equals("testSummary.json")) {
+            return Paths.get(PROJECT_ROOT, RESOURCES_OUTPUT, "expectedOutput2.json").toString();
+        }
+
+        // Special mapping for testSummary2.json to expectedOutput.json
+        if (fileName.equals("testSummary2.json")) {
+            return Paths.get(PROJECT_ROOT, RESOURCES_OUTPUT, "expectedOutput.json").toString();
+        }
+
+        // For other files, use the standard mapping
         String baseName = fileName.replaceAll("\\.json$", "");
         String suffix = baseName.replaceAll("^testSummary", "");
         return Paths.get(PROJECT_ROOT, RESOURCES_OUTPUT, "expectedOutput" + suffix + ".json").toString();

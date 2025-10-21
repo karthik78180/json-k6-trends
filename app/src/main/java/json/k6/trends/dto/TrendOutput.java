@@ -7,9 +7,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Represents the output format: meta + trends as flat properties.
- * Structure: testSuite, date, environment, T1, T2, T3, etc.
- * Trends are serialized as flat properties, not nested under a trends key.
+ * Represents the output format: all meta fields + trends as flat properties.
+ * Structure: { testSuite, date, environment, test_run_id, ..., T1, T2, T3, etc. }
+ * Both meta fields and trends are serialized as flat properties at root level.
  */
 public class TrendOutput {
     @JsonProperty("testSuite")
@@ -21,12 +21,56 @@ public class TrendOutput {
     @JsonProperty("environment")
     public String environment;
 
+    @JsonProperty("test_run_id")
+    public String testRunId;
+
+    @JsonProperty("start_time")
+    public String startTime;
+
+    @JsonProperty("end_time")
+    public String endTime;
+
+    @JsonProperty("duration")
+    public String duration;
+
+    @JsonProperty("total_requests")
+    public Integer totalRequests;
+
+    @JsonProperty("http_reqs_rate")
+    public Double httpReqsRate;
+
+    @JsonProperty("function_name")
+    public String functionName;
+
+    @JsonProperty("env")
+    public String env;
+
+    @JsonProperty("project")
+    public String project;
+
+    @JsonProperty("http_req_failed")
+    public Integer httpReqFailed;
+
+    @JsonProperty("created_at")
+    public String createdAt;
+
     private Map<String, TrendMetrics> trends = new HashMap<>();
 
-    public TrendOutput(String testSuite, String date, String environment) {
-        this.testSuite = testSuite;
-        this.date = date;
-        this.environment = environment;
+    public TrendOutput(Meta meta) {
+        this.testSuite = meta.testSuite();
+        this.date = meta.date();
+        this.environment = meta.environment();
+        this.testRunId = meta.testRunId();
+        this.startTime = meta.startTime();
+        this.endTime = meta.endTime();
+        this.duration = meta.duration();
+        this.totalRequests = meta.totalRequests();
+        this.httpReqsRate = meta.httpReqsRate();
+        this.functionName = meta.functionName();
+        this.env = meta.env();
+        this.project = meta.project();
+        this.httpReqFailed = meta.httpReqFailed();
+        this.createdAt = meta.createdAt();
     }
 
     public TrendOutput() {}

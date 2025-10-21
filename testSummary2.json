@@ -2,7 +2,18 @@
   "meta": {
     "testSuite": "Payment Processing Tests",
     "date": "2024-10-20T14:45:30Z",
-    "environment": "Production"
+    "environment": "Production",
+    "test_run_id": "run_67890",
+    "start_time": "2024-10-20T14:45:30Z",
+    "end_time": "2024-10-20T14:46:15Z",
+    "duration": "45s",
+    "total_requests": 2500,
+    "http_reqs_rate": 55.5,
+    "function_name": "paymentProcessingTest",
+    "env": "production",
+    "project": "payment-gateway",
+    "http_req_failed": 0,
+    "created_at": "2024-10-20T14:47:00Z"
   },
   "summary": {
     "root_group": {
